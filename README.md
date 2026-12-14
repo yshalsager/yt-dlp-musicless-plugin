@@ -68,6 +68,13 @@ Enable it per download via **Add extra commands** in the download sheet, or save
 - **After YTDLnis updates its Python package, run the install again:** pip installs into that package's folder, and an update replaces the folder.
 - **Performance:** ~0.8 s per 11.8 s window on a Galaxy A52s (arm64, ~15× real time); ~6.6 s per window on a Mi Box 4 (armeabi-v7a, ~1.8× real time).
 
+## Releasing
+
+1. Bump `version` in `pyproject.toml` and the tag in the Android `--find-links` URL above.
+2. Commit, then tag and push: `git tag vX.Y.Z && git push origin master vX.Y.Z`.
+
+The `Publish` workflow fails if the tag and version differ. It runs the tests, builds the Android NumPy wheels, publishes the plugin to PyPI through trusted publishing, and creates the GitHub Release with all wheels and `SHA256SUMS`.
+
 ## Credits & License
 
 - MIT License — see [LICENSE](LICENSE).
