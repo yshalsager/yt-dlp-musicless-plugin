@@ -1,0 +1,32 @@
+Third-Party Notices
+===================
+
+This project incorporates algorithms, references, or runtime/model components
+derived from the following open-source projects:
+
+1. Musicless (ieasybooks/musicless)
+   https://github.com/ieasybooks/musicless
+   License: MIT License
+   Copyright (c) 2026 الكتب المُيسّرة (ieasybooks)
+   The streaming DSP pipeline in yt_dlp_plugins/postprocessor/_musicless_dsp.py
+   is ported from tests/reference.py (commit 8c66d98e84e75b7052a0a706510bc7cb1baed6a7),
+   and the pre-built vocal separation model is downloaded from Musicless releases.
+
+2. Spleeter (deezer/spleeter)
+   https://github.com/deezer/spleeter
+   License: MIT License
+   Copyright (c) 2019 Deezer
+   The underlying 2-stem source separation architecture and weights originate
+   from Deezer's Spleeter.
+
+3. ONNX Runtime (microsoft/onnxruntime)
+   https://github.com/microsoft/onnxruntime
+   License: MIT License
+   Copyright (c) Microsoft Corporation
+   Used as the inference runtime for executing the ONNX separation model.
+
+4. sherpa-onnx (k2-fsa/sherpa-onnx)
+   https://github.com/k2-fsa/sherpa-onnx
+   License: Apache License 2.0
+   Optional Android runtime dependency (`sherpa-onnx-core`) providing the
+   prebuilt `libonnxruntime.so` shared library loaded via ctypes.

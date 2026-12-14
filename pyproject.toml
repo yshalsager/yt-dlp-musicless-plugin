@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yt-dlp-musicless"
+version = "0.1.0"
+description = "yt-dlp postprocessor plugin that removes music and keeps voices using Musicless"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "yshalsager" },
+]
+dependencies = [
+    "numpy",
+]
+
+[project.optional-dependencies]
+desktop = [
+    "onnxruntime",
+]
+android = [
+    "sherpa-onnx-core",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "yt-dlp",
+    "onnxruntime",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["yt_dlp_plugins"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "model: tests requiring the real Musicless ONNX model (downloads once to cache)",
+]
