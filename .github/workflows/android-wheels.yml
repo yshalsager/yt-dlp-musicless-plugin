@@ -1,0 +1,55 @@
+name: Android wheels
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  numpy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, arm, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check numpy wheel
+        env:
+          WORK_DIR: ${{ runner.temp }}/numpy
+          OUT_WHEELS: ${{ runner.temp }}/out
+        run: ./scripts/build_numpy_android.sh "${{ matrix.arch }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: numpy-${{ matrix.arch }}
+          path: ${{ runner.temp }}/out/*.whl
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: numpy
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Build plugin wheel
+        run: uv build --wheel -o dist
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: numpy-*
+          path: dist
+          merge-multiple: true
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum *.whl > SHA256SUMS
+          cat SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" *.whl SHA256SUMS --title "$GITHUB_REF_NAME" --generate-notes
