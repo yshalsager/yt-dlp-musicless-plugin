@@ -1,0 +1,38 @@
+name: Python
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release-artifacts:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Check tag matches package version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(uv version --short)
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "tag $GITHUB_REF_NAME != v$version"; exit 1; }
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+      - run: uv run --locked pytest -v
+      - run: uv build -o dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.release-artifacts
+        with:
+          name: release-plugin
+          path: dist/*
+          if-no-files-found: error

@@ -16,6 +16,11 @@ dependencies = [
     "numpy",
 ]
 
+[project.urls]
+Homepage = "https://github.com/yshalsager/yt-dlp-musicless-plugin"
+Issues = "https://github.com/yshalsager/yt-dlp-musicless-plugin/issues"
+Funding = "https://github.com/sponsors/yshalsager"
+
 [project.optional-dependencies]
 desktop = [
     "onnxruntime",

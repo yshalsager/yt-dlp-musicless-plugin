@@ -2,6 +2,15 @@
 
 A [yt-dlp](https://github.com/yt-dlp/yt-dlp) postprocessor plugin that removes background music and keeps voices using the [Musicless](https://github.com/ieasybooks/musicless) vocal separation pipeline (Spleeter 2-stem ONNX model), keeping the original video stream untouched.
 
+[![PyPI version](https://img.shields.io/pypi/v/yt-dlp-musicless.svg)](https://pypi.org/project/yt-dlp-musicless/)
+[![GitHub release](https://img.shields.io/github/release/yshalsager/yt-dlp-musicless-plugin.svg)](https://github.com/yshalsager/yt-dlp-musicless-plugin/releases/)
+[![GitHub Downloads](https://img.shields.io/github/downloads/yshalsager/yt-dlp-musicless-plugin/total.svg)](https://github.com/yshalsager/yt-dlp-musicless-plugin/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/yshalsager/yt-dlp-musicless-plugin/python.yml?branch=master)](https://github.com/yshalsager/yt-dlp-musicless-plugin/actions/workflows/python.yml)
+
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/yshalsager)
+
 ## Installation
 
 Requires Python 3.10+ and `ffmpeg`/`ffprobe` on your `PATH`.
@@ -38,8 +47,8 @@ On first run, the plugin downloads and SHA-256 verifies `spleeter-2stems.onnx` (
 Verified on Android 14 (Galaxy A52s) with YTDLnis's bundled Python 3.14. In YTDLnis (**More → Terminal**), install with the `android` extra (which pulls `sherpa-onnx-core` for `libonnxruntime.so`) and our `android_24` NumPy wheel:
 
 ```bash
-# Once the first GitHub Release is published, replace <RELEASE_URL> with its URL:
-pip install --find-links <RELEASE_URL> "yt-dlp-musicless[android]"
+# The plugin comes from PyPI; --find-links supplies the Android NumPy wheel from the release:
+pip install --find-links https://github.com/yshalsager/yt-dlp-musicless-plugin/releases/expanded_assets/v0.1.0 "yt-dlp-musicless[android]"
 
 # Manual fallback (download the NumPy wheel for your ABI and the plugin wheel first):
 pip install numpy-2.5.5-cp314-cp314-android_24_<abi>.whl
